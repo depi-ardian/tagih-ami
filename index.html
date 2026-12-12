@@ -726,7 +726,7 @@ function itemHtml(i){
     ' data-st="' + i.status + '" data-k="' + esc(i.kode) + '">' +
     '<div class="hd" data-toggle><span class="kode">' + esc(i.kode) + '</span><div class="nm">' + esc(i.substandar) +
     '<small>No. ' + esc(i.no) + (i.waktu ? ' · terakhir diisi ' + esc(i.waktu) : '') + '</small></div>' +
-    (tanda ? '<span class="tag-khusus">Khusus ' + esc(i.target) + '</span>' : '') +
+    (tanda ? '<span class="tag-khusus">Tagihan Khusus ' + esc(i.target) + '</span>' : '') +
     (i.putaran ? '<span class="chip-put">Perbaikan ke-' + i.putaran + '</span>' : '') +
     '<span class="pill ' + i.status + '">' + i.status + '</span>' +
     '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>' +
@@ -808,7 +808,7 @@ function renderRekap(){
   var rows = r.dosen.filter(function(d){ return !q || d.nama.toLowerCase().indexOf(q) >= 0 || d.peran.toLowerCase().indexOf(q) >= 0; });
   var head = '<tr><th class="nm">Dosen</th><th>Progres</th>' + r.tagihan.map(function(t){
     var tanda = /^#[0-9a-f]{6}$/i.test(t.warna || '');
-    return '<th title="' + esc(t.substandar) + (tanda ? ' (khusus ' + esc(t.target) + ')' : '') + '"' +
+    return '<th title="' + esc(t.substandar) + (tanda ? ' (Tagihan Khusus ' + esc(t.target) + ')' : '') + '"' +
       (tanda ? ' class="tanda" style="--tanda:' + t.warna + '"' : '') + '><span class="mono">' + esc(t.kode) + '</span>' +
       esc(t.substandar.length > 14 ? t.substandar.slice(0,13) + '…' : t.substandar) + '</th>';
   }).join('') + '</tr>';
@@ -903,7 +903,7 @@ function renderQueue(){
     var lastRev = (i.riwayat || []).filter(function(h){ return h.aksi === 'Diminta revisi'; }).pop();
     return '<div class="vcard' + (tanda ? ' tanda' : '') + '"' + (tanda ? ' style="--tanda:' + i.warna + '"' : '') + ' data-st="' + i.status + '" data-e="' + esc(i.email) + '" data-k="' + esc(i.kode) + '">' +
       '<div class="top1"><div class="who2"><b>' + esc(i.nama) + ' <span class="role">' + esc(i.peran) + '</span></b><small>Dikirim ' + esc(i.waktu) + ' WIB</small></div>' +
-      '<span class="kode">' + esc(i.kode) + '</span>' + (tanda ? '<span class="tag-khusus">Khusus ' + esc(i.target) + '</span>' : '') +
+      '<span class="kode">' + esc(i.kode) + '</span>' + (tanda ? '<span class="tag-khusus">Tagihan Khusus ' + esc(i.target) + '</span>' : '') +
       (i.putaran ? '<span class="chip-put">Kiriman ulang ke-' + i.putaran + '</span>' : '') +
       '<span class="pill ' + i.status + '">' + (i.status === 'Terkirim' ? 'Menunggu' : i.status) + '</span></div>' +
       '<div class="sub">' + esc(i.substandar) + '</div>' +
@@ -972,8 +972,8 @@ var DEMO = (function(){
     ['SDM/U/04',29,K4,'Beban Kerja Dosen','LKD/BKD semester ganjil dan genap dari SISTER.','SEMUA DOSEN'],
     ['SDM/U/05',30,K4,'Ekuivalensi waktu mengajar','Rekap EWMP per dosen dari data BKD/SISTER.','GKM','#7a1f2b'],
     ['SDM/U/06',31,K4,'UPPS','Profil UPPS, SK struktur organisasi, dokumen tata kelola fakultas.','UPPS'],
-    ['KEU/U/02',37,K5,'Sarana Prasarana TIK','Daftar sarana TIK, data inventaris, dan foto.','GKM','#7a1f2b'],
-    ['KEU/U/03',38,K5,'Akses sumber pembelajaran fisik maupun digital','Bukti akses perpustakaan, koleksi, langganan e-journal.','GKM','#7a1f2b'],
+    ['KEU/U/02',37,K5,'Sarana Prasarana TIK','Daftar sarana TIK, data inventaris, dan foto.','UPPS','#7a1f2b'],
+    ['KEU/U/03',38,K5,'Akses sumber pembelajaran fisik maupun digital','Bukti akses perpustakaan, koleksi, langganan e-journal.','UPPS','#7a1f2b'],
     ['KEU/U/07',42,K5,'Adanya sistem informasi Penelitian','Tangkapan layar sistem informasi penelitian dan panduannya.','GKM'],
     ['DIK/T/01',45,K6,'Dokumen Program Mata Kuliah Praktik Kerja','RPS MK PLP, buku panduan PLP, SK pelaksanaan, MoU sekolah mitra.','KAJUR'],
     ['OUT/T/08',78,K9,'Kegiatan Akademik di Luar Kelas Minimal 4 Kali','Surat tugas, daftar hadir, foto, dan laporan minimal 4 kegiatan.','SEKJUR'],
