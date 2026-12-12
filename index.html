@@ -120,6 +120,14 @@ main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
 .pill.Revisi{background:#ffeedd;color:#b35b0c}
 .pill.Diterima{background:#ddf5ec;color:#0d7a53}
 .pill.Menunggu{background:#e4edff;color:#2457c7}
+/* Tagihan bertanda warna (kolom "Warna Penanda" di sheet) */
+.titem.tanda,.titem.tanda[data-st]{border:2px solid var(--tanda);border-left-width:7px}
+.titem.tanda .hd{background:color-mix(in srgb,var(--tanda) 9%,#fff)}
+.titem.tanda .hd .kode{background:var(--tanda);color:#fff}
+.tag-khusus{font-size:11px;font-weight:700;letter-spacing:.3px;color:#fff;background:var(--tanda);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.mono.tanda{color:var(--tanda);font-weight:700}
+table.mx thead th.tanda{border-top:4px solid var(--tanda);background:color-mix(in srgb,var(--tanda) 9%,#f7f9fd)}
+table.mx thead th.tanda .mono{color:var(--tanda)}
 .chev{transition:transform .2s;color:var(--ink-3)}
 .titem.open .chev{transform:rotate(180deg)}
 .titem .bd{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
@@ -171,6 +179,48 @@ td.pg .bar{margin-top:4px}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-2px}
 @keyframes rot{to{transform:rotate(360deg)}}
 .loading{padding:40px;text-align:center;color:var(--ink-3)}
+/* Notifikasi & verifikasi */
+.bell{position:relative;background:rgba(255,255,255,.12);border:0;color:#fff;width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
+.bell:hover{background:rgba(255,255,255,.2)}
+.bell .n,.tabs .n{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#e5484d;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #16306b}
+.tabs .n{position:static;display:inline-grid;margin-left:6px;border:0;vertical-align:1px}
+.notif-pop{position:absolute;right:20px;top:64px;width:320px;max-width:calc(100vw - 32px);background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 20px 50px rgba(10,18,40,.25);padding:8px;z-index:40;display:none}
+.notif-pop.on{display:block}
+.notif-pop h5{margin:6px 10px 6px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-3)}
+.notif-pop button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:10px;border-radius:10px;font-size:13.5px}
+.notif-pop button:hover{background:#f3f5fa}
+.notif-pop .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;color:#fff;font-weight:800}
+.notif-pop .none{padding:14px 10px;color:var(--ink-3);font-size:13.5px}
+.alert-rev{background:#fff4e8;border:1px solid #f6c48f;border-left:6px solid var(--revisi);border-radius:14px;padding:14px 16px;margin:16px 0 0}
+.alert-rev h4{margin:0 0 6px;font-size:15px;color:#8a4508}
+.alert-rev ul{margin:0;padding-left:18px;font-size:13.5px;color:#6b3a0a}
+.alert-rev li{margin:3px 0}
+.alert-rev a{color:#8a4508;font-weight:700;cursor:pointer}
+.chip-put{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#fff0e0;color:#a24f08;white-space:nowrap}
+.timeline{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 10px 12px;font-size:13px;color:var(--ink-2)}
+.timeline li:before{content:"";position:absolute;left:-20px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--tl,#9aa6bf);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.timeline li b{color:var(--ink)}
+.timeline .w{color:var(--ink-3);font-size:11.5px}
+details.hist{margin-top:10px}
+details.hist summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--navy-2)}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;padding:16px;border-left:5px solid var(--terkirim)}
+.vcard[data-st="Revisi"]{border-left-color:var(--revisi)}
+.vcard[data-st="Diterima"]{border-left-color:var(--diterima)}
+.vcard.tanda{border:2px solid var(--tanda);border-left-width:7px}
+.vcard .top1{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vcard .top1 .who2{flex:1;min-width:180px}
+.vcard .top1 .who2 b{display:block}
+.vcard .top1 .who2 small{color:var(--ink-3)}
+.vcard .kode{font-family:'JetBrains Mono',monospace;font-size:12px;background:#eef2fb;color:var(--navy);padding:4px 8px;border-radius:7px}
+.vcard.tanda .kode{background:var(--tanda);color:#fff}
+.vcard .sub{margin:8px 0 0;font-weight:600}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.vgrid .ket{margin:0}
+.own{background:#f3f5fa;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink-3)}
+.btn-ok{background:var(--diterima);color:#fff}.btn-ok:hover{filter:brightness(1.05)}
+.btn-rev{background:var(--revisi);color:#fff}.btn-rev:hover{filter:brightness(1.05)}
+@media (max-width:760px){.vgrid{grid-template-columns:1fr}}
 footer{text-align:center;color:var(--ink-3);font-size:12px;padding:10px 20px 30px}
 
 @media (max-width:900px){
@@ -203,17 +253,20 @@ footer{text-align:center;color:var(--ink-3);font-size:12px;padding:10px 20px 30p
     </div>
     <nav class="tabs" id="tabs">
       <button data-v="dash" class="on">Dashboard</button>
-      <button data-v="mine">Tagihan Saya<span class="lock" data-lock>🔒</span></button>
+      <button data-v="mine">Tagihan Saya<span class="lock" data-lock>🔒</span><span class="n" id="nMine" style="display:none"></span></button>
+      <button data-v="verif" id="tabVerif" style="display:none">Verifikasi<span class="n" id="nVerif" style="display:none"></span></button>
       <button data-v="rekap" id="tabRekap" style="display:none">Rekap Dosen</button>
     </nav>
   </div>
+  <div class="notif-pop" id="notifPop"></div>
 </header>
 
 <main>
   <div class="demo" id="demoBar" style="display:none">
-    <b>Mode pratinjau.</b> Data di halaman ini contoh, bukan data prodi. Coba masuk dengan
-    <span class="mono">kajur@contoh.ac.id</span> / <span class="mono">0000000001</span> (Kajur) atau
-    <span class="mono">dosen@contoh.ac.id</span> / <span class="mono">0000000005</span> (Dosen).
+    <b>Mode pratinjau.</b> Data di halaman ini contoh, bukan data prodi. Coba masuk sebagai
+    <span class="mono">sekjur@contoh.ac.id</span> / <span class="mono">0000000002</span> (Sekjur, verifikator),
+    <span class="mono">dosen@contoh.ac.id</span> / <span class="mono">0000000005</span> (Dosen), atau
+    <span class="mono">kajur@contoh.ac.id</span> / <span class="mono">0000000001</span> (Kajur, hanya melihat).
   </div>
 
   <!-- DASHBOARD -->
@@ -258,6 +311,20 @@ footer{text-align:center;color:var(--ink-3);font-size:12px;padding:10px 20px 30p
     <div class="card" id="mineHero"></div>
     <div class="filters" id="mineFilters"></div>
     <div id="mineList"><div class="loading"><span class="spin"></span> Memuat tagihan…</div></div>
+  </section>
+
+  <!-- VERIFIKASI -->
+  <section class="view" id="v-verif">
+    <div class="head">
+      <div>
+        <h2>Verifikasi Bukti</h2>
+        <p>Periksa bukti yang dikirim dosen, lalu terima atau minta revisi. Permintaan revisi dikirim ke email dosen.</p>
+      </div>
+      <button class="btn btn-line" id="btnVerifReload">Muat ulang</button>
+    </div>
+    <div class="filters" id="verifFilters" style="margin-top:0"></div>
+    <div class="toolbar"><input class="in" id="verifSearch" placeholder="Cari nama dosen atau kode tagihan…"></div>
+    <div id="verifList"><div class="loading"><span class="spin"></span> Memuat antrian…</div></div>
   </section>
 
   <!-- REKAP -->
@@ -359,7 +426,7 @@ function api(fn){
 /* ================================================================ */
 /*  State                                                            */
 /* ================================================================ */
-var S = { token:null, user:null, dash:null, my:null, rekap:null, filter:'Semua', view:'dash', openKode:null };
+var S = { token:null, user:null, dash:null, my:null, rekap:null, queue:null, badges:{ revisi:0, revisiKode:[], menunggu:0 }, filter:'Semua', vfilter:'Terkirim', view:'dash', openKode:null };
 var STATUS = ['Belum','Terkirim','Revisi','Diterima'];
 var COLOR = { Belum:'#c9d1e0', Terkirim:'#3d7bfd', Revisi:'#f08c2e', Diterima:'#17a673' };
 var charts = {};
@@ -398,29 +465,79 @@ $('tabs').addEventListener('click', function(ev){
   go(b.getAttribute('data-v'));
 });
 function go(v){
-  if ((v === 'mine' || v === 'rekap') && !S.token) { S.pending = v; openLogin(); return; }
+  if ((v === 'mine' || v === 'rekap' || v === 'verif') && !S.token) { S.pending = v; openLogin(); return; }
   if (v === 'rekap' && !(S.user && S.user.canViewAll)) v = 'mine';
+  if (v === 'verif' && !(S.user && S.user.canVerify)) v = 'mine';
+  $('notifPop').classList.remove('on');
   S.view = v;
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){ b.classList.toggle('on', b.getAttribute('data-v') === v); });
   Array.prototype.forEach.call(document.querySelectorAll('.view'), function(s){ s.classList.toggle('on', s.id === 'v-' + v); });
   if (v === 'dash') loadDash();
   if (v === 'mine') loadMine();
   if (v === 'rekap') loadRekap();
+  if (v === 'verif') loadQueue();
 }
 
 function renderWho(){
   var box = $('whoBox');
   if (S.user) {
-    box.innerHTML = '<span class="chip">' + esc(S.user.nama) + ' · <b>' + esc(S.user.peran) + '</b></span>' +
+    var nb = S.badges.revisi + (S.user.canVerify ? S.badges.menunggu : 0);
+    box.innerHTML = '<button class="bell" id="btnBell" title="Notifikasi" aria-label="Notifikasi">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>' +
+      (nb ? '<span class="n">' + nb + '</span>' : '') + '</button>' +
+      '<span class="chip">' + esc(S.user.nama) + ' · <b>' + esc(S.user.peran) + '</b></span>' +
       '<button class="btn btn-ghost" id="btnOut">Keluar</button>';
     $('btnOut').onclick = doLogout;
+    $('btnBell').onclick = function(ev){ ev.stopPropagation(); toggleNotif(); };
   } else {
     box.innerHTML = '<button class="btn btn-amber" id="btnIn">Masuk</button>';
     $('btnIn').onclick = openLogin;
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-lock]'), function(l){ l.style.display = S.user ? 'none' : ''; });
   $('tabRekap').style.display = (S.user && S.user.canViewAll) ? '' : 'none';
+  $('tabVerif').style.display = (S.user && S.user.canVerify) ? '' : 'none';
+  var nm = $('nMine'), nv = $('nVerif');
+  nm.style.display = S.user && S.badges.revisi ? '' : 'none'; nm.textContent = S.badges.revisi;
+  nv.style.display = S.user && S.user.canVerify && S.badges.menunggu ? '' : 'none'; nv.textContent = S.badges.menunggu;
 }
+
+/* ================================================================ */
+/*  Notifikasi                                                       */
+/* ================================================================ */
+var badgeTimer = null;
+function loadBadges(){
+  if (!S.token) return Promise.resolve();
+  return api('getBadges', S.token).then(function(b){
+    var naik = b.revisi > S.badges.revisi && S.badgesLoaded;
+    S.badges = b; S.badgesLoaded = true; renderWho();
+    if (naik) toast('Ada tagihan yang diminta revisi. Buka menu Tagihan Saya.');
+  }).catch(function(){});
+}
+function startBadgeTimer(){
+  clearInterval(badgeTimer);
+  badgeTimer = setInterval(function(){ if (S.token && !document.hidden) loadBadges(); }, 60000);
+}
+function toggleNotif(){
+  var pop = $('notifPop');
+  if (pop.classList.contains('on')) { pop.classList.remove('on'); return; }
+  var b = S.badges, html = '<h5>Notifikasi</h5>';
+  if (b.revisi) {
+    html += '<button data-go="mine-rev"><span class="ic" style="background:var(--revisi)">!</span><span><b>' + b.revisi + ' tagihan perlu revisi</b><br>' +
+      '<span style="color:var(--ink-3)">' + b.revisiKode.map(esc).join(', ') + '. Perbaiki lalu kirim ulang.</span></span></button>';
+  }
+  if (S.user.canVerify && b.menunggu) {
+    html += '<button data-go="verif"><span class="ic" style="background:var(--terkirim)">●</span><span><b>' + b.menunggu + ' bukti menunggu verifikasi</b><br>' +
+      '<span style="color:var(--ink-3)">Dari dosen lain, termasuk kiriman ulang setelah revisi.</span></span></button>';
+  }
+  if (!b.revisi && !(S.user.canVerify && b.menunggu)) html += '<div class="none">Tidak ada notifikasi baru.</div>';
+  pop.innerHTML = html; pop.classList.add('on');
+}
+$('notifPop').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-go]'); if (!b) return;
+  var g = b.getAttribute('data-go');
+  if (g === 'mine-rev') { S.filter = 'Revisi'; go('mine'); } else go(g);
+});
+document.addEventListener('click', function(ev){ if (!ev.target.closest('#notifPop') && !ev.target.closest('#btnBell')) $('notifPop').classList.remove('on'); });
 
 /* ================================================================ */
 /*  Auth                                                             */
@@ -439,14 +556,14 @@ $('loginForm').addEventListener('submit', function(ev){
   api('login', $('lgEmail').value, $('lgNidn').value).then(function(r){
     S.token = r.token; S.user = r.user; store('tagih_token', r.token);
     $('lgNidn').value = '';
-    closeScrims(); renderWho();
+    closeScrims(); renderWho(); loadBadges(); startBadgeTimer();
     toast('Selamat datang, ' + r.user.nama);
     var next = S.pending || 'mine'; S.pending = null; go(next);
   }).catch(function(e){ $('lgErr').textContent = errMsg(e); })
     .then(function(){ btn.disabled = false; btn.textContent = 'Masuk'; });
 });
 
-function doLogoutLocal(){ S.token = null; S.user = null; S.my = null; S.rekap = null; store('tagih_token', null); renderWho(); }
+function doLogoutLocal(){ S.token = null; S.user = null; S.my = null; S.rekap = null; S.queue = null; S.badges = { revisi:0, revisiKode:[], menunggu:0 }; S.badgesLoaded = false; clearInterval(badgeTimer); store('tagih_token', null); renderWho(); }
 function doLogout(){ var t = S.token; doLogoutLocal(); api('logout', t).catch(function(){}); go('dash'); toast('Anda sudah keluar.'); }
 
 /* ================================================================ */
@@ -535,7 +652,8 @@ function renderDash(){
   // Per tagihan
   $('tagihanList').innerHTML = d.perTagihan.map(function(t){
     var a = pct(t.diterima,t.ditagih), b = pct(t.terkumpul - t.diterima, t.ditagih);
-    return '<div class="pitem"><div class="t"><b><span class="mono">' + esc(t.kode) + '</span> ' + esc(t.substandar) + '</b><span>' + t.terkumpul + '/' + t.ditagih + '</span></div>' +
+    var tanda = /^#[0-9a-f]{6}$/i.test(t.warna || '');
+    return '<div class="pitem"><div class="t"><b><span class="mono' + (tanda ? ' tanda" style="--tanda:' + t.warna : '') + '">' + esc(t.kode) + '</span> ' + esc(t.substandar) + '</b><span>' + t.terkumpul + '/' + t.ditagih + '</span></div>' +
       bar([[a, COLOR.Diterima],[b, COLOR.Terkirim]]) + '</div>';
   }).join('');
 
@@ -567,6 +685,14 @@ function renderMine(){
     '<p>' + done + ' dari ' + items.length + ' tagihan sudah Anda isi.' + (c.Revisi ? ' <b style="color:#b35b0c">' + c.Revisi + ' perlu revisi.</b>' : '') + '</p>' +
     '<div class="stat-chips">' + STATUS.map(function(s){ return '<span class="pill ' + s + '">' + s + ' ' + c[s] + '</span>'; }).join('') + '</div></div></div>';
 
+  var rev = items.filter(function(i){ return i.status === 'Revisi'; });
+  if (rev.length) {
+    $('mineHero').innerHTML += '<div class="alert-rev"><h4>🔔 ' + rev.length + ' tagihan perlu revisi</h4><ul>' + rev.map(function(i){
+      return '<li><a data-open="' + esc(i.kode) + '">' + esc(i.kode) + ' · ' + esc(i.substandar) + '</a>: ' + esc(i.catatanVerif || '(tanpa catatan)') +
+        ' <span style="opacity:.75">(oleh ' + esc(i.verifikator) + ')</span></li>';
+    }).join('') + '</ul><div style="font-size:12.5px;margin-top:8px;color:#8a4508">Perbaiki bukti, lalu klik <b>Kirim ulang perbaikan</b> pada tagihan tersebut.</div></div>';
+  }
+
   $('mineFilters').innerHTML = ['Semua'].concat(STATUS).map(function(f){
     return '<button data-f="' + f + '" class="' + (S.filter === f ? 'on' : '') + '">' + f + (f === 'Semua' ? ' (' + items.length + ')' : ' (' + c[f] + ')') + '</button>';
   }).join('');
@@ -586,12 +712,22 @@ function itemHtml(i){
   var open = S.openKode === i.kode;
   var v = '';
   if (i.status === 'Revisi' || i.status === 'Diterima') {
-    v = '<div class="verif ' + i.status + '"><b>' + (i.status === 'Revisi' ? 'Perlu revisi' : 'Diterima') + '</b> oleh ' + esc(i.verifikator) +
-        (i.catatanVerif ? ': ' + esc(i.catatanVerif) : '') + '</div>';
+    v = '<div class="verif ' + i.status + '"><b>' + (i.status === 'Revisi' ? '🔔 Perlu revisi' : '✓ Diterima') + '</b> oleh ' + esc(i.verifikator) +
+        (i.catatanVerif ? ': ' + esc(i.catatanVerif) : '') + (i.waktuVerif ? '<br><span style="font-size:12px;opacity:.8">' + esc(i.waktuVerif) + ' WIB</span>' : '') + '</div>';
+  } else if (i.status === 'Terkirim') {
+    v = '<div class="verif" style="background:#e9f0ff;color:#2457c7">Menunggu diperiksa Sekjur/UPM' + (i.putaran ? ' (kiriman perbaikan ke-' + i.putaran + ')' : '') + '.</div>';
   }
-  return '<div class="titem' + (open ? ' open' : '') + '" data-st="' + i.status + '" data-k="' + esc(i.kode) + '">' +
+  var btnTxt = !i.link ? 'Kirim bukti' : i.status === 'Revisi' ? 'Kirim ulang perbaikan' : 'Perbarui bukti';
+  var meta = i.status === 'Revisi' ? 'Tautan boleh sama bila isi folder/dokumennya sudah Anda perbaiki.'
+    : i.status === 'Diterima' ? 'Bukti sudah diterima. Mengganti tautan akan membuat bukti diperiksa ulang.'
+    : 'Mengubah tautan akan mengembalikan status ke "Menunggu verifikasi".';
+  var tanda = /^#[0-9a-f]{6}$/i.test(i.warna || '');
+  return '<div class="titem' + (open ? ' open' : '') + (tanda ? ' tanda' : '') + '"' + (tanda ? ' style="--tanda:' + i.warna + '"' : '') +
+    ' data-st="' + i.status + '" data-k="' + esc(i.kode) + '">' +
     '<div class="hd" data-toggle><span class="kode">' + esc(i.kode) + '</span><div class="nm">' + esc(i.substandar) +
     '<small>No. ' + esc(i.no) + (i.waktu ? ' · terakhir diisi ' + esc(i.waktu) : '') + '</small></div>' +
+    (tanda ? '<span class="tag-khusus">Khusus ' + esc(i.target) + '</span>' : '') +
+    (i.putaran ? '<span class="chip-put">Perbaikan ke-' + i.putaran + '</span>' : '') +
     '<span class="pill ' + i.status + '">' + i.status + '</span>' +
     '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>' +
     '<div class="bd">' + v +
@@ -600,14 +736,30 @@ function itemHtml(i){
     '<input class="in" type="url" data-link placeholder="https://drive.google.com/…" value="' + esc(i.link) + '">' +
     '<label class="f">Catatan untuk verifikator (opsional)</label>' +
     '<textarea class="in" data-note placeholder="Misalnya: berisi LKD semester ganjil & genap 2025/2026">' + esc(i.catatan) + '</textarea>' +
-    '<div class="actions"><button class="btn btn-navy" data-save>' + (i.link ? 'Perbarui bukti' : 'Kirim bukti') + '</button>' +
+    '<div class="actions"><button class="btn ' + (i.status === 'Revisi' ? 'btn-rev' : 'btn-navy') + '" data-save data-label="' + btnTxt + '">' + btnTxt + '</button>' +
     (i.link ? '<a href="' + esc(i.link) + '" target="_blank" rel="noopener noreferrer">Buka tautan saat ini ↗</a>' : '') +
-    '<span class="meta">Mengubah tautan akan mengembalikan status ke "Menunggu verifikasi".</span></div></div></div>';
+    '<span class="meta">' + meta + '</span></div>' + histHtml(i.riwayat) + '</div></div>';
+}
+
+var AKSI_COLOR = function(a){ return /revisi/i.test(a) ? 'var(--revisi)' : /Diterima/.test(a) ? 'var(--diterima)' : 'var(--terkirim)'; };
+function histHtml(r, open){
+  if (!r || !r.length) return '';
+  return '<details class="hist"' + (open ? ' open' : '') + '><summary>Riwayat pemeriksaan (' + r.length + ')</summary><ul class="timeline">' +
+    r.slice().reverse().map(function(h){
+      return '<li style="--tl:' + AKSI_COLOR(h.aksi) + '"><b>' + esc(h.aksi) + '</b> · ' + esc(h.oleh) + '<div class="w">' + esc(h.waktu) + ' WIB</div>' +
+        (h.catatan ? '<div>“' + esc(h.catatan) + '”</div>' : '') + '</li>';
+    }).join('') + '</ul></details>';
 }
 
 $('mineFilters').addEventListener('click', function(ev){
   var b = ev.target.closest('button'); if (!b) return;
   S.filter = b.getAttribute('data-f'); renderMine();
+});
+$('mineHero').addEventListener('click', function(ev){
+  var a = ev.target.closest('[data-open]'); if (!a) return;
+  S.openKode = a.getAttribute('data-open'); S.filter = 'Semua'; renderMine();
+  var el = document.querySelector('.titem[data-k="' + S.openKode.replace(/"/g, '') + '"]');
+  if (el) el.scrollIntoView({ behavior:'smooth', block:'center' });
 });
 $('mineList').addEventListener('click', function(ev){
   var card = ev.target.closest('.titem'); if (!card) return;
@@ -623,9 +775,11 @@ $('mineList').addEventListener('click', function(ev){
     var note = card.querySelector('[data-note]').value.trim();
     if (!/^https?:\/\/\S+\.\S+/i.test(link)) { toast('Tautan harus diawali http:// atau https://'); card.querySelector('[data-link]').focus(); return; }
     sv.disabled = true; sv.innerHTML = '<span class="spin"></span> Menyimpan…';
+    var wasRev = card.getAttribute('data-st') === 'Revisi';
     api('saveSubmission', S.token, kode, link, note).then(function(r){
-      S.my = r; S.openKode = kode; renderMine(); toast('Bukti ' + kode + ' tersimpan.'); S.dash = null;
-    }).catch(function(e){ sv.disabled = false; sv.textContent = 'Kirim bukti'; handleAuthError(e); });
+      S.my = r; S.openKode = kode; renderMine(); S.dash = null; loadBadges();
+      toast(wasRev ? 'Perbaikan ' + kode + ' terkirim. Menunggu pemeriksaan ulang Sekjur/UPM.' : 'Bukti ' + kode + ' tersimpan.');
+    }).catch(function(e){ sv.disabled = false; sv.textContent = sv.getAttribute('data-label'); handleAuthError(e); });
   }
 });
 
@@ -646,14 +800,17 @@ function renderRekap(){
   var lengkap = r.dosen.filter(function(d){ return d.terkumpul === d.ditagih; }).length;
   $('rekapKpis').innerHTML = [
     ['accent','Progres', pct(tot.terkumpul, tot.ditagih) + '%', tot.terkumpul + ' / ' + tot.ditagih + ' tagihan'],
-    ['','Menunggu verifikasi', menunggu, 'klik kotak biru untuk memeriksa'],
+    ['','Menunggu verifikasi', menunggu, S.user.canVerify ? 'buka menu Verifikasi untuk memeriksa' : 'diperiksa oleh Sekjur dan UPM'],
     ['','Diminta revisi', revisi, 'menunggu perbaikan dosen'],
     ['','Dosen lengkap', lengkap + ' / ' + r.dosen.length, 'semua tagihan sudah diisi']
   ].map(function(k){ return '<div class="card kpi ' + k[0] + '"><div class="lbl">' + k[1] + '</div><div class="val">' + k[2] + '</div><div class="sub">' + esc(k[3]) + '</div></div>'; }).join('');
 
   var rows = r.dosen.filter(function(d){ return !q || d.nama.toLowerCase().indexOf(q) >= 0 || d.peran.toLowerCase().indexOf(q) >= 0; });
   var head = '<tr><th class="nm">Dosen</th><th>Progres</th>' + r.tagihan.map(function(t){
-    return '<th title="' + esc(t.substandar) + '"><span class="mono">' + esc(t.kode) + '</span>' + esc(t.substandar.length > 14 ? t.substandar.slice(0,13) + '…' : t.substandar) + '</th>';
+    var tanda = /^#[0-9a-f]{6}$/i.test(t.warna || '');
+    return '<th title="' + esc(t.substandar) + (tanda ? ' (khusus ' + esc(t.target) + ')' : '') + '"' +
+      (tanda ? ' class="tanda" style="--tanda:' + t.warna + '"' : '') + '><span class="mono">' + esc(t.kode) + '</span>' +
+      esc(t.substandar.length > 14 ? t.substandar.slice(0,13) + '…' : t.substandar) + '</th>';
   }).join('') + '</tr>';
   var body = rows.map(function(d){
     var a = pct(d.diterima, d.ditagih), b = pct(d.terkumpul - d.diterima, d.ditagih);
@@ -687,26 +844,85 @@ function openDetail(email, kode){
     html += '<div class="ket"><b>Tautan bukti</b><a href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer">' + esc(c.link) + '</a>' +
       (c.catatan ? '\n\n<b>Catatan dosen</b>' + esc(c.catatan) : '') + '\n<span style="color:var(--ink-3);font-size:12px">Dikirim ' + esc(c.waktu) + ' WIB</span></div>';
     if (c.verifikator) html += '<div class="verif ' + c.status + '">Terakhir diverifikasi oleh ' + esc(c.verifikator) + (c.catatanVerif ? ': ' + esc(c.catatanVerif) : '') + '</div>';
-    html += '<label class="f">Catatan verifikasi</label><textarea class="in" id="vNote" placeholder="Wajib diisi bila meminta revisi">' + esc(c.catatanVerif) + '</textarea>' +
-      '<div class="err" id="vErr"></div>' +
-      '<div class="actions"><button class="btn btn-navy" style="background:var(--diterima)" data-v="Diterima">✓ Terima</button>' +
-      '<button class="btn btn-navy" style="background:var(--revisi)" data-v="Revisi">Minta revisi</button>' +
-      '<button class="btn btn-line" data-close>Tutup</button></div>';
+    if (c.putaran) html += '<p style="margin:0 0 8px"><span class="chip-put">Kiriman perbaikan ke-' + c.putaran + '</span></p>';
+    html += verifyFormHtml(email, c.status) + histHtml(c.riwayat);
   }
-  if (!c.link) html += '<div class="actions"><button class="btn btn-line" data-close>Tutup</button></div>';
+  html += '<div class="actions"><button class="btn btn-line" data-close>Tutup</button></div>';
   $('detBox').innerHTML = html;
   $('detScrim').classList.add('on');
-  Array.prototype.forEach.call($('detBox').querySelectorAll('[data-v]'), function(btn){
+  bindVerify($('detBox'), email, kode, d.nama, function(){ closeScrims(); loadRekap(); });
+}
+
+/* Formulir verifikasi dipakai di Rekap (modal) dan menu Verifikasi */
+function verifyFormHtml(email, status){
+  if (!S.user.canVerify) return '<div class="own">Verifikasi dilakukan oleh Sekjur dan UPM. Anda dapat memantau statusnya di sini.</div>';
+  if (email === S.user.email) return '<div class="own">Ini bukti milik Anda. Verifikasi dilakukan oleh verifikator lain (Sekjur atau UPM).</div>';
+  return '<label class="f">Catatan verifikasi</label><textarea class="in" data-vnote placeholder="Wajib diisi bila meminta revisi: jelaskan apa yang perlu diperbaiki"></textarea>' +
+    '<div class="err" data-verr></div>' +
+    '<div class="actions" style="margin-top:6px"><button class="btn btn-ok" data-v="Diterima">✓ ' + (status === 'Diterima' ? 'Tetap terima' : 'Terima / Setujui') + '</button>' +
+    '<button class="btn btn-rev" data-v="Revisi">↺ Minta revisi</button></div>';
+}
+function bindVerify(root, email, kode, nama, after){
+  Array.prototype.forEach.call(root.querySelectorAll('[data-v]'), function(btn){
     btn.onclick = function(){
-      var st = btn.getAttribute('data-v'), note = $('vNote').value.trim();
-      if (st === 'Revisi' && !note) { $('vErr').textContent = 'Tuliskan apa yang perlu diperbaiki.'; return; }
-      btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+      var st = btn.getAttribute('data-v'), note = root.querySelector('[data-vnote]').value.trim(), er = root.querySelector('[data-verr]');
+      if (st === 'Revisi' && !note) { er.textContent = 'Tuliskan apa yang perlu diperbaiki.'; root.querySelector('[data-vnote]').focus(); return; }
+      var label = btn.textContent; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Menyimpan…';
       api('verifySubmission', S.token, email, kode, st, note).then(function(r){
-        S.rekap = r; renderRekap(); closeScrims(); toast(kode + ' · ' + d.nama + ': ' + st); S.dash = null;
-      }).catch(function(e){ btn.disabled = false; btn.textContent = st; $('vErr').textContent = errMsg(e); });
+        S.dash = null; loadBadges();
+        if (st === 'Revisi') toast('Revisi dikirim ke ' + nama.replace(/\.$/, '') + (r.emailSent ? '. Email pemberitahuan terkirim.' : (r.emailError ? '. Email gagal: ' + r.emailError : '.')));
+        else toast(kode + ' milik ' + nama + ' diterima.');
+        after();
+      }).catch(function(e){ btn.disabled = false; btn.textContent = label; er.textContent = errMsg(e); });
     };
   });
 }
+
+/* ================================================================ */
+/*  Verifikasi (SEKJUR, UPM)                                         */
+/* ================================================================ */
+function loadQueue(){
+  if (!S.queue) $('verifList').innerHTML = '<div class="loading"><span class="spin"></span> Memuat antrian…</div>';
+  return api('getVerifikasiQueue', S.token).then(function(r){ S.queue = r; renderQueue(); }).catch(handleAuthError);
+}
+function renderQueue(){
+  var q = S.queue, c = q.counts, term = ($('verifSearch').value || '').toLowerCase();
+  var F = [['Terkirim','Menunggu', c.Terkirim], ['Revisi','Sedang direvisi dosen', c.Revisi], ['Diterima','Diterima', c.Diterima], ['Semua','Semua', c.Terkirim + c.Revisi + c.Diterima]];
+  $('verifFilters').innerHTML = F.map(function(f){ return '<button data-f="' + f[0] + '" class="' + (S.vfilter === f[0] ? 'on' : '') + '">' + f[1] + ' (' + f[2] + ')</button>'; }).join('');
+  var list = q.items.filter(function(i){
+    return (S.vfilter === 'Semua' || i.status === S.vfilter) &&
+      (!term || i.nama.toLowerCase().indexOf(term) >= 0 || i.kode.toLowerCase().indexOf(term) >= 0 || i.substandar.toLowerCase().indexOf(term) >= 0);
+  });
+  if (S.vfilter === 'Terkirim') list.sort(function(a, b){ return (b.milikSaya ? -1 : 0) - (a.milikSaya ? -1 : 0) || (a.waktu < b.waktu ? -1 : 1); });
+  if (!list.length) {
+    $('verifList').innerHTML = '<div class="card empty">' + (S.vfilter === 'Terkirim' ? '🎉 Tidak ada bukti yang menunggu verifikasi.' : 'Tidak ada data untuk filter ini.') + '</div>';
+    return;
+  }
+  $('verifList').innerHTML = list.map(function(i){
+    var tanda = /^#[0-9a-f]{6}$/i.test(i.warna || '');
+    var lastRev = (i.riwayat || []).filter(function(h){ return h.aksi === 'Diminta revisi'; }).pop();
+    return '<div class="vcard' + (tanda ? ' tanda' : '') + '"' + (tanda ? ' style="--tanda:' + i.warna + '"' : '') + ' data-st="' + i.status + '" data-e="' + esc(i.email) + '" data-k="' + esc(i.kode) + '">' +
+      '<div class="top1"><div class="who2"><b>' + esc(i.nama) + ' <span class="role">' + esc(i.peran) + '</span></b><small>Dikirim ' + esc(i.waktu) + ' WIB</small></div>' +
+      '<span class="kode">' + esc(i.kode) + '</span>' + (tanda ? '<span class="tag-khusus">Khusus ' + esc(i.target) + '</span>' : '') +
+      (i.putaran ? '<span class="chip-put">Kiriman ulang ke-' + i.putaran + '</span>' : '') +
+      '<span class="pill ' + i.status + '">' + (i.status === 'Terkirim' ? 'Menunggu' : i.status) + '</span></div>' +
+      '<div class="sub">' + esc(i.substandar) + '</div>' +
+      '<div class="vgrid"><div class="ket"><b>Bukti dari dosen</b><a href="' + esc(i.link) + '" target="_blank" rel="noopener noreferrer">Buka bukti ↗</a>\n<span style="font-size:12px;word-break:break-all;color:var(--ink-3)">' + esc(i.link) + '</span>' +
+      (i.catatan ? '\n\n<b>Catatan dosen</b>' + esc(i.catatan) : '') + '</div>' +
+      '<div class="ket"><b>Bukti yang diminta</b>' + linkify(i.keterangan) + '</div></div>' +
+      (i.putaran && lastRev ? '<div class="verif Revisi" style="margin-top:10px">Revisi sebelumnya (' + esc(lastRev.oleh) + '): ' + esc(lastRev.catatan) + '</div>' : '') +
+      (i.status === 'Revisi' ? '<div class="verif Revisi" style="margin-top:10px">Menunggu perbaikan dosen. Catatan: ' + esc(i.catatanVerif) + ' (' + esc(i.verifikator) + ')</div>' : '') +
+      (i.status === 'Diterima' ? '<div class="verif Diterima" style="margin-top:10px">Diterima oleh ' + esc(i.verifikator) + (i.catatanVerif ? ': ' + esc(i.catatanVerif) : '') + '</div>' : '') +
+      verifyFormHtml(i.email, i.status) + histHtml(i.riwayat) + '</div>';
+  }).join('');
+  Array.prototype.forEach.call($('verifList').querySelectorAll('.vcard'), function(card){
+    var item = list.filter(function(x){ return x.email === card.getAttribute('data-e') && x.kode === card.getAttribute('data-k'); })[0];
+    bindVerify(card, item.email, item.kode, item.nama, loadQueue);
+  });
+}
+$('verifFilters').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if (!b) return; S.vfilter = b.getAttribute('data-f'); renderQueue(); });
+$('verifSearch').addEventListener('input', function(){ if (S.queue) renderQueue(); });
+$('btnVerifReload').addEventListener('click', function(){ loadQueue(); loadBadges(); });
 
 $('btnCsv').addEventListener('click', function(){
   if (!S.rekap) return;
@@ -742,7 +958,8 @@ var DEMO = (function(){
     var roles = [u[3]];
     return { nama:u[0], email:u[1], nidn:u[2], peran:u[3], roles:roles,
       isDosen:['DOSEN','KAJUR','SEKJUR','UPM','GKM'].indexOf(u[3]) >= 0,
-      canViewAll:['KAJUR','SEKJUR','UPM'].indexOf(u[3]) >= 0 };
+      canViewAll:['KAJUR','SEKJUR','UPM'].indexOf(u[3]) >= 0,
+      canVerify:['SEKJUR','UPM'].indexOf(u[3]) >= 0 };
   });
   var K4='K4 — Sumber Daya Manusia', K5='K5 — Keuangan, Sarana, dan Prasarana', K6='K6 — Pendidikan', K9='K9 — Luaran dan Capaian Tridharma';
   var tagihan = [
@@ -753,15 +970,15 @@ var DEMO = (function(){
     ['SDM/T/11',24,K4,'Kepuasan Layanan Tendik','Laporan survei kepuasan layanan tendik dan tindak lanjutnya.','UPM'],
     ['SDM/T/12',25,K4,'Pengisian Form Survei Dosen dan Tendik','Instrumen survei, rekap responden, tangkapan layar hasil.','UPM'],
     ['SDM/U/04',29,K4,'Beban Kerja Dosen','LKD/BKD semester ganjil dan genap dari SISTER.','SEMUA DOSEN'],
-    ['SDM/U/05',30,K4,'Ekuivalensi waktu mengajar','Rekap EWMP per dosen dari data BKD/SISTER.','SEMUA DOSEN'],
+    ['SDM/U/05',30,K4,'Ekuivalensi waktu mengajar','Rekap EWMP per dosen dari data BKD/SISTER.','GKM','#7a1f2b'],
     ['SDM/U/06',31,K4,'UPPS','Profil UPPS, SK struktur organisasi, dokumen tata kelola fakultas.','UPPS'],
-    ['KEU/U/02',37,K5,'Sarana Prasarana TIK','Daftar sarana TIK, data inventaris, dan foto.','SEKJUR'],
-    ['KEU/U/03',38,K5,'Akses sumber pembelajaran fisik maupun digital','Bukti akses perpustakaan, koleksi, langganan e-journal.','SEKJUR'],
+    ['KEU/U/02',37,K5,'Sarana Prasarana TIK','Daftar sarana TIK, data inventaris, dan foto.','GKM','#7a1f2b'],
+    ['KEU/U/03',38,K5,'Akses sumber pembelajaran fisik maupun digital','Bukti akses perpustakaan, koleksi, langganan e-journal.','GKM','#7a1f2b'],
     ['KEU/U/07',42,K5,'Adanya sistem informasi Penelitian','Tangkapan layar sistem informasi penelitian dan panduannya.','GKM'],
     ['DIK/T/01',45,K6,'Dokumen Program Mata Kuliah Praktik Kerja','RPS MK PLP, buku panduan PLP, SK pelaksanaan, MoU sekolah mitra.','KAJUR'],
     ['OUT/T/08',78,K9,'Kegiatan Akademik di Luar Kelas Minimal 4 Kali','Surat tugas, daftar hadir, foto, dan laporan minimal 4 kegiatan.','SEKJUR'],
     ['OUT/T/09',79,K9,'Dosen Tamu Tenaga Ahli Minimal 3 Kali Per Semester','Undangan, daftar hadir, foto, materi/CV narasumber per semester.','SEKJUR']
-  ].map(function(t){ return { kode:t[0], no:String(t[1]), kriteria:t[2], substandar:t[3], keterangan:t[4], target:t[5] }; });
+  ].map(function(t){ return { kode:t[0], no:String(t[1]), kriteria:t[2], substandar:t[3], keterangan:t[4], target:t[5], warna:t[6]||'' }; });
 
   function assigned(u, t){ return (t.target.indexOf('SEMUA') >= 0 && u.isDosen) || t.target.split(/\s*,\s*/).some(function(r){ return u.roles.indexOf(r) >= 0; }); }
   function stamp(minAgo){ var d = new Date(Date.now() - minAgo*60000); function p(n){ return (n<10?'0':'') + n; }
@@ -771,15 +988,22 @@ var DEMO = (function(){
   users.forEach(function(u, ui){ tagihan.forEach(function(t, ti){
     if (!assigned(u, t) || u.email === 'dosen@contoh.ac.id') return;
     var x = rnd(); if (x < 0.42) return;
-    subs[u.email+'|'+t.kode] = { email:u.email, nama:u.nama, kode:t.kode, substandar:t.substandar,
+    var w = Math.floor(rnd()*4000), status = x > 0.85 ? 'Diterima' : (x > 0.78 ? 'Revisi' : 'Menunggu');
+    var putaran = x > 0.7 && x <= 0.78 ? 1 : 0, ver = 'Dr. Contoh UPM, M.Pd.';
+    var s = { email:u.email, nama:u.nama, kode:t.kode, substandar:t.substandar,
       link:'https://drive.google.com/drive/folders/contoh-' + ui + '-' + ti, catatan:'',
-      status: x > 0.85 ? 'Diterima' : (x > 0.78 ? 'Revisi' : 'Menunggu'),
-      verifikator: x > 0.78 ? 'Dr. Contoh UPM, M.Pd.' : '', catatanVerif: x > 0.78 && x <= 0.85 ? 'Tambahkan dokumen semester genap.' : '',
-      waktu: stamp(Math.floor(rnd()*4000)) };
+      status:status, verifikator: status !== 'Menunggu' ? ver : '', catatanVerif: status === 'Revisi' ? 'Tambahkan dokumen semester genap.' : '',
+      waktuVerif: status !== 'Menunggu' ? stamp(w - 30) : '', waktu: stamp(w), putaran:putaran, riwayat:[{ waktu:stamp(w), aksi:'Kirim', oleh:u.nama, catatan:'' }] };
+    if (putaran) { s.riwayat = [{ waktu:stamp(w+600), aksi:'Kirim', oleh:u.nama, catatan:'' }, { waktu:stamp(w+300), aksi:'Diminta revisi', oleh:ver, catatan:'Dokumen belum ditandatangani.' }, { waktu:stamp(w), aksi:'Kirim ulang (perbaikan ke-1)', oleh:u.nama, catatan:'' }]; }
+    if (status !== 'Menunggu') s.riwayat.push({ waktu:stamp(w-30), aksi: status === 'Revisi' ? 'Diminta revisi' : 'Diterima', oleh:ver, catatan:s.catatanVerif });
+    subs[u.email+'|'+t.kode] = s;
   }); });
   var sessions = {};
   function st(s){ if (!s || !s.link) return 'Belum'; return s.status === 'Diterima' ? 'Diterima' : s.status === 'Revisi' ? 'Revisi' : 'Terkirim'; }
-  function pub(u){ return { nama:u.nama, email:u.email, peran:u.peran, roles:u.roles, isDosen:u.isDosen, canViewAll:u.canViewAll }; }
+  function pub(u){ return { nama:u.nama, email:u.email, peran:u.peran, roles:u.roles, isDosen:u.isDosen, canViewAll:u.canViewAll, canVerify:u.canVerify }; }
+  function full(s){ return { link:s.link||'', catatan:s.catatan||'', waktu:s.waktu||'', status:st(s), verifikator:s.verifikator||'', catatanVerif:s.catatanVerif||'',
+    waktuVerif:s.waktuVerif||'', putaran:s.putaran||0, riwayat:s.riwayat||[] }; }
+  function merge(a, b){ for (var k in b) a[k] = b[k]; return a; }
   function need(tok){ var e = sessions[tok]; if (!e) throw new Error('Sesi berakhir. Silakan masuk kembali.'); return users.filter(function(u){ return u.email === e; })[0]; }
 
   var api = {
@@ -795,7 +1019,7 @@ var DEMO = (function(){
     getPublicDashboard:function(){
       var T = { Belum:0, Terkirim:0, Revisi:0, Diterima:0 }, pk = {}, pt = [], pd = [];
       tagihan.forEach(function(t){
-        var row = { kode:t.kode, substandar:t.substandar, kriteria:t.kriteria, ditagih:0, terkumpul:0, diterima:0 };
+        var row = { kode:t.kode, substandar:t.substandar, kriteria:t.kriteria, warna:t.warna, ditagih:0, terkumpul:0, diterima:0 };
         users.forEach(function(u){ if (!assigned(u,t)) return; var s = st(subs[u.email+'|'+t.kode]); T[s]++; row.ditagih++;
           if (s !== 'Belum') row.terkumpul++; if (s === 'Diterima') row.diterima++;
           var k = pk[t.kriteria] = pk[t.kriteria] || { kriteria:t.kriteria, ditagih:0, terkumpul:0, diterima:0 };
@@ -814,34 +1038,56 @@ var DEMO = (function(){
     getMyTagihan:function(tok){
       var u = need(tok);
       return { user:pub(u), items:tagihan.filter(function(t){ return assigned(u,t); }).map(function(t){
-        var s = subs[u.email+'|'+t.kode] || {};
-        return { kode:t.kode, no:t.no, kriteria:t.kriteria, substandar:t.substandar, keterangan:t.keterangan, target:t.target,
-          link:s.link||'', catatan:s.catatan||'', waktu:s.waktu||'', status:st(s), verifikator:s.verifikator||'', catatanVerif:s.catatanVerif||'' };
+        return merge({ kode:t.kode, no:t.no, kriteria:t.kriteria, substandar:t.substandar, keterangan:t.keterangan, target:t.target, warna:t.warna },
+          full(subs[u.email+'|'+t.kode] || {}));
       }) };
     },
     saveSubmission:function(tok, kode, link, note){
       var u = need(tok), t = tagihan.filter(function(x){ return x.kode === kode; })[0];
       if (!t || !assigned(u,t)) throw new Error('Tagihan tidak ditujukan untuk akun Anda.');
       if (!/^https?:\/\/\S+\.\S+/i.test(link)) throw new Error('Tautan harus diawali http:// atau https://');
-      var key = u.email+'|'+kode, prev = subs[key], changed = !prev || prev.link !== link;
+      var key = u.email+'|'+kode, prev = subs[key], pst = st(prev), keep = pst === 'Diterima' && prev.link === link;
+      var putaran = prev ? (prev.putaran||0) + (pst === 'Revisi' ? 1 : 0) : 0;
+      var aksi = !prev ? 'Kirim' : pst === 'Revisi' ? 'Kirim ulang (perbaikan ke-' + putaran + ')' : keep ? 'Ubah catatan' : 'Perbarui';
+      var riwayat = (prev && prev.riwayat || []).concat([{ waktu:stamp(0), aksi:aksi, oleh:u.nama, catatan:note }]);
       subs[key] = { email:u.email, nama:u.nama, kode:kode, substandar:t.substandar, link:link, catatan:note,
-        status: changed ? 'Menunggu' : prev.status, verifikator: changed ? '' : prev.verifikator,
-        catatanVerif: changed ? '' : prev.catatanVerif, waktu:stamp(0) };
+        status: keep ? 'Diterima' : 'Menunggu', verifikator: keep ? prev.verifikator : '', catatanVerif: keep ? prev.catatanVerif : '',
+        waktuVerif: keep ? prev.waktuVerif : '', waktu:stamp(0), putaran:putaran, riwayat:riwayat };
       return api.getMyTagihan(tok);
+    },
+    getBadges:function(tok){
+      var u = need(tok), rk = [], m = 0;
+      tagihan.forEach(function(t){ if (assigned(u,t) && st(subs[u.email+'|'+t.kode]) === 'Revisi') rk.push(t.kode); });
+      if (u.canVerify) users.forEach(function(d){ if (d.email === u.email) return; tagihan.forEach(function(t){ if (assigned(d,t) && st(subs[d.email+'|'+t.kode]) === 'Terkirim') m++; }); });
+      return { revisi:rk.length, revisiKode:rk, menunggu:m };
+    },
+    getVerifikasiQueue:function(tok){
+      var me = need(tok); if (!me.canVerify) throw new Error('Menu verifikasi hanya untuk Sekjur dan UPM.');
+      var items = [], c = { Terkirim:0, Revisi:0, Diterima:0 };
+      users.forEach(function(u){ tagihan.forEach(function(t){
+        if (!assigned(u,t)) return; var s = subs[u.email+'|'+t.kode], x = st(s); if (x === 'Belum') return; c[x]++;
+        items.push(merge({ email:u.email, nama:u.nama, peran:u.peran, kode:t.kode, no:t.no, substandar:t.substandar, kriteria:t.kriteria,
+          keterangan:t.keterangan, target:t.target, warna:t.warna, milikSaya:u.email === me.email }, full(s)));
+      }); });
+      items.sort(function(a,b){ return a.waktu < b.waktu ? -1 : 1; });
+      return { me:pub(me), counts:c, items:items };
     },
     getRekapAll:function(tok){
       var me = need(tok); if (!me.canViewAll) throw new Error('Menu rekap hanya untuk Kajur, Sekjur, dan UPM.');
-      return { me:pub(me), tagihan:tagihan.map(function(t){ return { kode:t.kode, substandar:t.substandar, kriteria:t.kriteria, target:t.target }; }),
+      return { me:pub(me), tagihan:tagihan.map(function(t){ return { kode:t.kode, substandar:t.substandar, kriteria:t.kriteria, target:t.target, warna:t.warna }; }),
         dosen:users.map(function(u){ var c = {}, a = 0, b = 0, d = 0;
           tagihan.forEach(function(t){ if (!assigned(u,t)) return; var s = subs[u.email+'|'+t.kode] || {}, x = st(s); a++; if (x !== 'Belum') b++; if (x === 'Diterima') d++;
-            c[t.kode] = { status:x, link:s.link||'', catatan:s.catatan||'', waktu:s.waktu||'', verifikator:s.verifikator||'', catatanVerif:s.catatanVerif||'' }; });
+            c[t.kode] = full(s); });
           return { nama:u.nama, email:u.email, peran:u.peran, ditagih:a, terkumpul:b, diterima:d, cells:c }; }).filter(function(x){ return x.ditagih; }) };
     },
     verifySubmission:function(tok, email, kode, status, note){
-      var me = need(tok); if (!me.canViewAll) throw new Error('Verifikasi hanya untuk Kajur, Sekjur, dan UPM.');
+      var me = need(tok); if (!me.canVerify) throw new Error('Verifikasi hanya dapat dilakukan oleh Sekjur dan UPM.');
+      if (email === me.email) throw new Error('Bukti milik Anda sendiri diverifikasi oleh verifikator lain (Sekjur atau UPM).');
+      if (status === 'Revisi' && !note) throw new Error('Tuliskan bagian yang perlu direvisi.');
       var s = subs[email+'|'+kode]; if (!s || !s.link) throw new Error('Belum ada bukti yang dikirim.');
-      s.status = status; s.verifikator = me.nama; s.catatanVerif = note;
-      return api.getRekapAll(tok);
+      s.status = status; s.verifikator = me.nama; s.catatanVerif = note; s.waktuVerif = stamp(0);
+      s.riwayat = (s.riwayat||[]).concat([{ waktu:stamp(0), aksi: status === 'Revisi' ? 'Diminta revisi' : 'Diterima', oleh:me.nama, catatan:note }]);
+      return { status:status, emailSent: status === 'Revisi', emailError:'' };
     }
   };
   return api;
@@ -856,7 +1102,7 @@ loadDash();
 startDashTimer();
 var saved = load('tagih_token');
 if (saved) {
-  api('whoAmI', saved).then(function(u){ S.token = saved; S.user = u; renderWho(); })
+  api('whoAmI', saved).then(function(u){ S.token = saved; S.user = u; renderWho(); loadBadges(); startBadgeTimer(); })
     .catch(function(){ store('tagih_token', null); });
 }
 })();
